@@ -1,0 +1,36 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-primary: #1A365D;
+  --color-accent: #A3B18A;
+  --color-background-light: #FAF9F6;
+  --color-background-dark: #16191c;
+  --color-slate-custom: #2D3748;
+
+  --font-display: var(--font-plus-jakarta), var(--font-inter), sans-serif;
+  --font-sans: var(--font-inter), sans-serif;
+
+  --radius: 1rem;
+  --radius-lg: 2rem;
+  --radius-xl: 3rem;
+  --radius-2xl: 1.5rem;
+  --radius-full: 9999px;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-background-light);
+  color: var(--color-primary);
+}
+
+.glass-nav {
+  background: rgba(250, 249, 246, 0.8);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(26, 54, 93, 0.1);
+}
+
+.bento-card:hover {
+  transform: translateY(-4px);
+  transition: all 0.3s ease;
+}
