@@ -16,15 +16,15 @@ export default function TreatmentSpecialists() {
                         <div className="w-32 h-32 rounded-full overflow-hidden bg-slate-200 border-4 border-white shadow-sm shrink-0">
                             <img
                                 src="https://i.pravatar.cc/250?img=11"
-                                alt="Dr. Ajay Kumar"
+                                alt="Dr. Amit Jain"
                                 className="w-full h-full object-cover"
                             />
                         </div>
                         <div className="text-center md:text-left">
-                            <h3 className="text-2xl font-bold text-primary font-display">Dr. Ajay Kumar</h3>
-                            <p className="text-accent font-semibold mb-2">Chief of Radiation Oncology</p>
-                            <p className="text-primary/60 text-sm mb-4">MBBS, MD - Radiotherapy, 15+ Years Experience. Specialized in SBRT and Cyberknife operations.</p>
-                            <Link href="/doctors/dr-ajay-kumar" className="inline-flex items-center text-primary font-bold text-sm hover:text-accent transition-colors group-hover:underline">
+                            <h3 className="text-2xl font-bold text-primary font-display">Dr. Amit Jain</h3>
+                            <p className="text-accent font-semibold mb-2">Director, Radiation Oncology</p>
+                            <p className="text-primary/60 text-sm mb-4">M.D, D.N.B (Tata Memorial Hospital, Mumbai). Specialized in SBRT and Cyberknife operations.</p>
+                            <Link href="/doctors/dr-amit-jain" className="inline-flex items-center text-primary font-bold text-sm hover:text-accent transition-colors group-hover:underline">
                                 View Profile <ChevronRight className="w-4 h-4 ml-1" />
                             </Link>
                         </div>
@@ -35,14 +35,14 @@ export default function TreatmentSpecialists() {
                         <div className="w-32 h-32 rounded-full overflow-hidden bg-slate-200 border-4 border-white shadow-sm shrink-0">
                             <img
                                 src="https://i.pravatar.cc/250?img=32"
-                                alt="Dr. Neha Sharma"
+                                alt="Dr. Maheep Singh Gaur"
                                 className="w-full h-full object-cover"
                             />
                         </div>
                         <div className="text-center md:text-left">
-                            <h3 className="text-2xl font-bold text-primary font-display">Dr. Neha Sharma</h3>
-                            <p className="text-accent font-semibold mb-2">Senior Consultant</p>
-                            <p className="text-primary/60 text-sm mb-4">MBBS, MD, DNB - Radiotherapy. Pioneer in non-invasive tumor tracking.</p>
+                            <h3 className="text-2xl font-bold text-primary font-display">Dr. Maheep Singh Gaur</h3>
+                            <p className="text-accent font-semibold mb-2">Director, Stereotactic Radiosurgery</p>
+                            <p className="text-primary/60 text-sm mb-4">Pioneer in non-invasive tumor tracking and precision radiosurgery.</p>
                             <a href="#" className="inline-flex items-center text-primary font-bold text-sm hover:text-accent transition-colors group-hover:underline">
                                 View Profile <ChevronRight className="w-4 h-4 ml-1" />
                             </a>

@@ -1,4 +1,12 @@
+"use client";
+
 import Link from 'next/link';
+import { motion, Variants } from 'framer-motion';
+
+const defaultFade: Variants = {
+    hidden: { opacity: 0, x: -30 },
+    visible: { opacity: 1, x: 0, transition: { duration: 0.5, ease: "easeOut" } }
+}
 
 export default function TechTrust() {
     return (
@@ -21,51 +29,48 @@ export default function TechTrust() {
                         </div>
                     </div>
                 </div>
-                <div className="p-10 md:p-16 flex flex-col justify-center gap-8 text-white">
-                    <div>
-                        <h2 className="text-3xl md:text-4xl font-display font-black mb-4">The Gold Standard in Radiosurgery</h2>
+                <motion.div
+                    initial="hidden"
+                    whileInView="visible"
+                    viewport={{ once: true, margin: "-100px" }}
+                    variants={{
+                        visible: { transition: { staggerChildren: 0.1 } }
+                    }}
+                    className="p-10 md:p-16 flex flex-col justify-center gap-8 text-white"
+                >
+                    <motion.div variants={defaultFade}>
+                        <h2 className="text-3xl md:text-4xl font-display font-black mb-4">Known for Successfully Treating Difficult Cancers</h2>
                         <p className="text-white/70 leading-relaxed">
-                            The Valentis Cyberknife S7 is the world’s first and only robotic radiosurgery system that can treat tumors anywhere in the body with sub-millimeter precision.
+                            We combine next-generation testing, advanced imaging, cutting-edge equipment, and research-driven care to give patients the best chance at recovery.
                         </p>
-                    </div>
+                    </motion.div>
                     <ul className="space-y-6">
-                        <li className="flex items-start gap-4">
-                            <div className="bg-accent rounded-full p-1 mt-1">
-                                <span className="material-symbols-outlined text-white text-lg">check</span>
-                            </div>
-                            <div>
-                                <h4 className="font-bold text-lg">100% Non-Invasive</h4>
-                                <p className="text-white/60 text-sm">No anesthesia, no incisions, and no rigid head frames required.</p>
-                            </div>
-                        </li>
-                        <li className="flex items-start gap-4">
-                            <div className="bg-accent rounded-full p-1 mt-1">
-                                <span className="material-symbols-outlined text-white text-lg">check</span>
-                            </div>
-                            <div>
-                                <h4 className="font-bold text-lg">Sub-millimeter Precision</h4>
-                                <p className="text-white/60 text-sm">Targets tumors with robotic accuracy while sparing healthy tissues.</p>
-                            </div>
-                        </li>
-                        <li className="flex items-start gap-4">
-                            <div className="bg-accent rounded-full p-1 mt-1">
-                                <span className="material-symbols-outlined text-white text-lg">check</span>
-                            </div>
-                            <div>
-                                <h4 className="font-bold text-lg">1 to 5 Sessions</h4>
-                                <p className="text-white/60 text-sm">Complete treatments in days, not weeks, with minimal side effects.</p>
-                            </div>
-                        </li>
+                        {[
+                            { title: "Next-Gen Sequencing", desc: "We identify the most effective medicine for each patient early (Targeted Therapy)." },
+                            { title: "Advanced PET Imaging", desc: "Specialized markers for precise cancer extent mapping." },
+                            { title: "Cutting-Edge Radiation", desc: "CyberKnife S7 to treat difficult cancers—even in elderly patients." },
+                            { title: "Research-Driven Care", desc: "Doctors actively engaged in research, bringing the latest findings to patients." },
+                        ].map((item, i) => (
+                            <motion.li variants={defaultFade} key={i} className="flex items-start gap-4">
+                                <div className="bg-accent rounded-full p-1 mt-1">
+                                    <span className="material-symbols-outlined text-white text-lg">check</span>
+                                </div>
+                                <div>
+                                    <h4 className="font-bold text-lg">{item.title}</h4>
+                                    <p className="text-white/60 text-sm">{item.desc}</p>
+                                </div>
+                            </motion.li>
+                        ))}
                     </ul>
-                    <div className="mt-4 flex flex-wrap gap-4">
-                        <button className="bg-accent text-white font-bold py-4 px-8 rounded-full hover:bg-accent/90 transition-all w-fit">
-                            Request a Consultation
-                        </button>
-                        <Link href="/treatments/cyberknife-s7-sbrt" className="border-2 border-white/20 text-white font-bold py-4 px-8 rounded-full hover:bg-white/10 transition-all w-fit">
-                            Learn More
+                    <motion.div variants={defaultFade} className="mt-4 flex flex-wrap gap-4">
+                        <Link href="/book-appointment" className="bg-accent text-white font-bold py-4 px-8 rounded-full hover:bg-accent/90 transition-all w-fit">
+                            Book a Consultation
                         </Link>
-                    </div>
-                </div>
+                        <Link href="/technology" className="border-2 border-white/20 text-white font-bold py-4 px-8 rounded-full hover:bg-white/10 transition-all w-fit">
+                            Tour Our Tech
+                        </Link>
+                    </motion.div>
+                </motion.div>
             </div>
         </section>
     );

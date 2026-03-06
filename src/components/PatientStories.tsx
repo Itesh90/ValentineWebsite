@@ -1,6 +1,6 @@
 "use client";
 
-export default function PatientStories() {
+export default function PatientStories({ hideHero = false }: { hideHero?: boolean }) {
     const stories = [
         {
             quote: "The Cyberknife treatment was exactly as promised — pain-free and over in just a few days. I was able to continue my normal life without missing a beat.",
@@ -25,18 +25,20 @@ export default function PatientStories() {
     ];
 
     return (
-        <section className="py-24 md:py-32 bg-slate-50">
+        <section className={`py-24 md:py-32 ${hideHero ? 'bg-transparent py-12 md:py-20' : 'bg-slate-50'}`}>
             <div className="mx-auto max-w-7xl px-4 md:px-8">
                 {/* Section Header */}
-                <div className="mb-16 text-center max-w-2xl mx-auto">
-                    <h2 className="text-3xl md:text-5xl font-bold font-display text-primary leading-tight mb-4">
-                        Proof in Every Patient
-                    </h2>
-                    <p className="text-lg text-primary/70">
-                        Hear directly from the people whose lives have been transformed by our
-                        world-class medical team and state-of-the-art technology.
-                    </p>
-                </div>
+                {!hideHero && (
+                    <div className="mb-16 text-center max-w-2xl mx-auto">
+                        <h2 className="text-3xl md:text-5xl font-bold font-display text-primary leading-tight mb-4">
+                            Proof in Every Patient
+                        </h2>
+                        <p className="text-lg text-primary/70">
+                            Hear directly from the people whose lives have been transformed by our
+                            world-class medical team and state-of-the-art technology.
+                        </p>
+                    </div>
+                )}
 
                 {/* Stories Grid */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
